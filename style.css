@@ -401,27 +401,23 @@ nav {
 .unit-title {
     font-size: 1.25rem;
 }
-.gallery{
+.gallery {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: .825rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.75rem, 2vw, 1rem);
     margin-top: 1rem;
     margin-bottom: 2rem;
 }
-.span-2{
-    grid-column: span 2;
-}
-.span-3{
-    grid-column: span 3;
+.gallery > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    object-fit: cover;
+    border-radius: .75rem;
 }
 .hb-controller{
     display: none !important;
 }
-.gallery > *{
-    height: 100%;
-    object-fit: cover;
-}
-
 .full-img {
     width: 100%;
     margin-top: 2rem;
@@ -612,11 +608,8 @@ nav {
         max-width: 500px;
     }
 
-    .gallery{
-        grid-template-columns: repeat(1, 1fr);
-    }
-    .span-2, .span-3{
-        grid-column: span 1;
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .cta-container {
@@ -656,6 +649,10 @@ nav {
 }
 
 @media only screen and (max-width: 425px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
     .big-plan{
         display: none;
     }
